@@ -1,0 +1,8 @@
+.gradle/
+build/
+.codegraph/
+.omx/
+*.log
+.env
+.env.*
+!.env.example
