@@ -4,9 +4,9 @@ services:
     environment:
       POSTGRES_DB: meetingflow
       POSTGRES_USER: meetingflow
-      POSTGRES_PASSWORD: meetingflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-meetingflow-local-only}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - meetingflow-postgres:/var/lib/postgresql/data
     healthcheck:

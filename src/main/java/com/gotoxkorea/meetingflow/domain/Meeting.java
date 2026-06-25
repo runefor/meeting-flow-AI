@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import java.time.LocalDate;
@@ -44,9 +45,11 @@ public class Meeting {
     @Column(nullable = false, columnDefinition = "text")
     private String followUpEmailDraft;
 
+    @OrderBy("id ASC")
     @OneToMany(mappedBy = "meeting", cascade = ALL, orphanRemoval = true)
     private List<Decision> decisions = new ArrayList<>();
 
+    @OrderBy("id ASC")
     @OneToMany(mappedBy = "meeting", cascade = ALL, orphanRemoval = true)
     private List<ActionItem> actionItems = new ArrayList<>();
 

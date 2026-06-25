@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/meetingflow}
+    username: ${SPRING_DATASOURCE_USERNAME:meetingflow}
+    password: ${SPRING_DATASOURCE_PASSWORD:meetingflow-local-only}
+  jpa:
+    hibernate:
+      ddl-auto: update

@@ -1,0 +1,25 @@
+{
+  "summaryContains": "ActionItem 상태 변경 API는 일정 문제로 보류",
+  "decisions": [
+    "AI 연동은 최종적으로 MockAiClient를 MVP에 사용하고 실제 연동은 후속 확장으로 미룬다.",
+    "STT 기능은 MVP에서 제외하고 텍스트 입력만 지원한다.",
+    "인증 기능은 MVP에서 제외한다.",
+    "ActionItem 상태 변경 API 작업은 일정 문제로 보류한다.",
+    "Swagger는 고도화하지 않고 기본 API 확인 수준만 남긴다.",
+    "VibeX 승인이 늦어질 경우를 대비해 README에 VibeX Integration Plan을 정리한다.",
+    "README에 테스트용 curl 예시 또는 HTTP 파일을 포함한다.",
+    "PostgreSQL과 Docker Compose는 그대로 유지한다.",
+    "배포 스크립트 및 환경변수 정리 작업은 지원 마감 전까지 급하지 않다고 보고 보류한다.",
+    "데모 시나리오는 '회의 원문 입력 → 구조화 결과 생성 → DB 저장 → 재조회' 흐름으로 확정한다."
+  ],
+  "actionItems": [
+    { "task": "VibeX Integration Plan 섹션을 README에 정리", "owner": "박지훈", "dueDate": "2026-07-03", "priority": "HIGH", "status": "TODO" },
+    { "task": "README에 테스트용 curl 예시 또는 HTTP 파일 추가", "owner": "최유진", "dueDate": null, "priority": "MEDIUM", "status": "TODO" },
+    { "task": "전체 API 엔드포인트 목록을 README에 정리", "owner": "김민수", "dueDate": "2026-06-28", "priority": "MEDIUM", "status": "TODO" },
+    { "task": "VibeX 화면 와이어프레임 다듬기 및 승인 후 화면 구현 준비", "owner": "이서연", "dueDate": null, "priority": "LOW", "status": "TODO" },
+    { "task": "데모 시나리오 테스트 케이스 작성", "owner": "최유진", "dueDate": null, "priority": "HIGH", "status": "TODO" },
+    { "task": "ActionItem 상태 변경 API 구현", "owner": "김민수", "dueDate": null, "priority": "LOW", "status": "TODO" },
+    { "task": "로그 정리 및 에러 핸들링 메시지 다듬기", "owner": "미정", "dueDate": null, "priority": "LOW", "status": "TODO" },
+    { "task": "배포 스크립트 및 환경변수 정리", "owner": "미정", "dueDate": null, "priority": "LOW", "status": "TODO" }
+  ]
+}

@@ -2,12 +2,12 @@ spring:
   application:
     name: meeting-flow-ai
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/meetingflow}
-    username: ${SPRING_DATASOURCE_USERNAME:meetingflow}
-    password: ${SPRING_DATASOURCE_PASSWORD:meetingflow}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
     properties:
       hibernate:

@@ -8,9 +8,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record CreateMeetingRequest(
-        @NotBlank String title,
+        @NotBlank @Size(max = 100) String title,
         @NotNull LocalDate meetingDate,
-        @NotEmpty List<@NotBlank String> participants,
-        @NotBlank @Size(min = 10) String transcript
+        @NotEmpty @Size(max = 50) List<@NotBlank @Size(max = 100) String> participants,
+        @NotBlank @Size(min = 10, max = 20_000) String transcript
 ) {
 }
