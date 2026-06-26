@@ -1,26 +1,51 @@
 # MeetingFlow AI
 
-VibeX로 만든 프론트엔드 초안을 로컬에서 Codex로 보강하고, Spring Boot 백엔드와 연결해 관리하는 포트폴리오용 모노레포입니다.
+회의 후 정리, 액션 아이템 누락, 후속 공유 지연을 줄이기 위해 만든 AI 회의록 정리 MVP입니다. 사용자가 회의 제목, 날짜, 참석자, 회의 원문을 입력하면 백엔드가 요약, 결정사항, 액션 아이템, 후속 이메일 초안을 만들고 저장된 회의록을 다시 조회할 수 있게 했습니다.
+
+이 프로젝트는 고투엑스코리아의 AI 서비스 빌더 업무를 염두에 두고 작게 만들었습니다. 큰 기능을 많이 붙이기보다, 반복되는 사내 업무 문제를 화면, 데이터, API, 생성 결과, 검수 기준으로 나눠 실제로 실행 가능한 MVP로 닫았습니다.
+
+- VibeX prototype: https://meetingflow-ai-220939.vibe-x.app
+- Status: VibeX로 게시한 프론트엔드 프로토타입이며, 최종 완성본은 로컬 백엔드 연동과 함께 확인합니다.
+
+## Why This MVP
+
+조직에서 회의는 자주 열리지만, 회의가 끝난 뒤 정리와 공유는 사람마다 다르게 처리됩니다. 이 프로젝트는 그 뒤처리 과정을 하나의 제품 흐름으로 묶었습니다.
+
+- 회의 원문을 입력하면 요약과 결정사항을 분리합니다.
+- 담당자, 마감일, 우선순위, 상태가 있는 액션 아이템을 남깁니다.
+- 후속 공유에 바로 쓸 수 있는 이메일 초안을 생성합니다.
+- 저장된 회의록을 목록과 상세 화면에서 다시 확인합니다.
+- 별도 ActionItem API 없이도 기존 회의 상세 응답을 재사용해 할 일을 집계합니다.
+
+## Company-use Fit
+
+고투엑스코리아 업무에서 바로 읽힐 부분은 VibeX를 써 봤다는 사실 자체보다, 아이디어를 작은 실행 단위로 나누고 결과물을 확인 가능한 형태로 만든 과정입니다.
+
+- 고객사나 내부 팀의 서비스 아이디어를 MVP 범위로 줄였습니다.
+- 화면 요구사항과 백엔드 API 계약을 분리했습니다.
+- AI 생성 결과를 그대로 믿지 않고 저장, 재조회, 에러 상태까지 확인했습니다.
+- VibeX 생성 프론트엔드를 실제 API와 맞물리도록 보강했습니다.
+- 프롬프트에서 만들지 말아야 할 범위를 먼저 정해 과한 기능 생성을 막았습니다.
 
 ## Repository Structure
 
 ```text
-meetingflow-ai/
+meeting-flow-AI-for-gotoxkorea/
 ├── frontend/   # VibeX 생성 React/Vite 프론트엔드, Codex로 API 연동 보강
 ├── backend/    # Spring Boot 백엔드 API, MockAiClient, PostgreSQL 저장
-├── README.md   # 전체 실행/데모 안내
-└── docs/       # 데모 캡처와 보충 문서용
+├── docs/       # 데모 시나리오와 VibeX 프론트엔드 생성 프롬프트
+└── README.md   # 전체 실행/데모 안내
 ```
 
 ## Development Process
 
 이 프로젝트는 VibeX와 Codex를 역할별로 나누어 사용했습니다.
 
-- VibeX: 초기 프론트엔드 화면과 사용자 플로우 생성
-- Codex: 생성된 프론트엔드 코드의 빌드 안정성, API service layer, 백엔드 응답 스키마, 예외 상태 처리 보강
+- VibeX: 초기 프론트엔드 화면과 사용자 흐름 생성
+- Codex: 생성된 프론트엔드의 빌드 안정성, API service layer, 백엔드 응답 스키마, 예외 상태 처리 보강
 - Spring Boot Backend: 회의록 생성, MockAiClient 기반 구조화 결과 생성, DB 저장 및 재조회 API 제공
 
-VibeX는 빠른 프로토타이핑에 사용했고, Codex는 실제 백엔드 API와 연결 가능한 형태로 코드를 안정화하는 데 사용했습니다.
+VibeX는 빠른 프로토타이핑에 사용했고, Codex는 실제 백엔드 API와 연결 가능한 형태로 안정화하는 데 사용했습니다. VibeX에 넣은 프론트엔드 생성 지시는 `docs/vibex-frontend-prompt.md`에 남겼습니다.
 
 ## MVP Scope
 
@@ -119,6 +144,8 @@ npm run dev
 5. summary, decisions, actionItems, followUpEmailDraft 표시
 6. Meetings 목록에서 같은 상세 화면으로 다시 진입
 7. Action Items 화면에서 회의 상세 응답 기반 액션 아이템 집계 확인
+
+자세한 발표 흐름은 `docs/demo-scenario.md`에 정리했습니다.
 
 ## Verification
 
