@@ -40,6 +40,13 @@ MeetingFlow AI는 회의 이후 정리, 액션 아이템 누락, 후속 공유 �
    - 회의 목록을 가져온 뒤 각 회의 상세를 재조회해 액션 아이템을 집계합니다.
    - MVP에서는 새 엔드포인트를 늘리기보다 기존 API 계약을 재사용했습니다.
 
+## 캡처 파일
+
+- `docs/screenshots/01-home-flow.png`: 서비스 목적과 전체 흐름
+- `docs/screenshots/02-create-meeting.png`: 샘플 회의 입력 화면
+- `docs/screenshots/03-meeting-detail.png`: 핵심 결과 화면
+- `docs/screenshots/04-action-items.png`: 액션 아이템 집계 화면
+
 ## 회사 업무와 연결해 설명할 포인트
 
 - 회의록 자동화는 사내 협업, 고객 미팅 정리, 후속 공유에 바로 연결됩니다.

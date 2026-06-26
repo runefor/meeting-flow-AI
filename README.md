@@ -135,6 +135,15 @@ npm run dev
 
 브라우저에서 `http://localhost:5173`을 엽니다.
 
+## Screenshots
+
+포트폴리오에는 아래 순서로 사용합니다.
+
+- `docs/screenshots/01-home-flow.png`: 서비스 목적과 전체 흐름
+- `docs/screenshots/02-create-meeting.png`: 샘플 회의 입력 화면
+- `docs/screenshots/03-meeting-detail.png`: 요약, 결정사항, 액션 아이템, 후속 이메일 초안이 보이는 핵심 결과 화면
+- `docs/screenshots/04-action-items.png`: 저장된 회의록 기반 액션 아이템 집계 화면
+
 ## Demo Scenario
 
 1. Create Meeting 화면에서 회의 제목, 날짜, 참석자, 원문 입력
