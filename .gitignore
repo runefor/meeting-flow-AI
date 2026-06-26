@@ -2,7 +2,11 @@
 build/
 .codegraph/
 .omx/
+node_modules/
+dist/
+coverage/
 *.log
 .env
 .env.*
 !.env.example
+frontend/.package_hash

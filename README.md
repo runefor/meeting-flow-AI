@@ -1,65 +1,78 @@
 # MeetingFlow AI
 
-VibeX 프론트엔드 -> Spring Boot AI 백엔드 -> PostgreSQL 저장 흐름을 검증하는 포트폴리오 데모입니다.
+VibeX로 만든 프론트엔드 초안을 로컬에서 Codex로 보강하고, Spring Boot 백엔드와 연결해 관리하는 포트폴리오용 모노레포입니다.
 
-MeetingFlow AI는 고투엑스코리아 지원을 염두에 두고 자발적으로 만든 v0.1 백엔드 프로젝트입니다. VibeX로 만든 프론트엔드가 실제 Spring Boot 백엔드를 호출하고, 회의록 텍스트를 AI 분석 계층에 위임한 뒤, 구조화된 결과를 PostgreSQL에 저장하는 흐름을 보여주는 것이 목적입니다.
+## Repository Structure
 
-## 기술 스택
+```text
+meetingflow-ai/
+├── frontend/   # VibeX 생성 React/Vite 프론트엔드, Codex로 API 연동 보강
+├── backend/    # Spring Boot 백엔드 API, MockAiClient, PostgreSQL 저장
+├── README.md   # 전체 실행/데모 안내
+└── docs/       # 데모 캡처와 보충 문서용
+```
 
-- Java 21
-- Spring Boot 3.5
-- Spring Web / Validation
-- Spring Data JPA
-- Docker Compose 기반 PostgreSQL
-- `AiClient` 인터페이스 뒤에 둔 Mock AI
+## Development Process
 
-## MVP 범위
+이 프로젝트는 VibeX와 Codex를 역할별로 나누어 사용했습니다.
 
-포함한 기능:
+- VibeX: 초기 프론트엔드 화면과 사용자 플로우 생성
+- Codex: 생성된 프론트엔드 코드의 빌드 안정성, API service layer, 백엔드 응답 스키마, 예외 상태 처리 보강
+- Spring Boot Backend: 회의록 생성, MockAiClient 기반 구조화 결과 생성, DB 저장 및 재조회 API 제공
+
+VibeX는 빠른 프로토타이핑에 사용했고, Codex는 실제 백엔드 API와 연결 가능한 형태로 코드를 안정화하는 데 사용했습니다.
+
+## MVP Scope
+
+포함한 범위:
 
 - `POST /api/meetings`: 회의 생성, Mock AI 분석, PostgreSQL 저장, 상세 결과 반환
 - `GET /api/meetings`: 저장된 회의 목록 조회
-- `GET /api/meetings/{id}`: 결정사항과 액션아이템을 포함한 회의 상세 조회
-- 로컬 VibeX 개발 환경용 CORS: `localhost:5173`, `localhost:3000`
-- 구조화된 검증 오류와 회의 없음 오류 응답
+- `GET /api/meetings/{id}`: 저장된 회의 상세 조회
+- 프론트엔드 화면: Home, Create Meeting, Meetings, Meeting Detail, Action Items
+- `VITE_API_BASE_URL` 기반 프론트엔드 API 주소 전환
+- 인증 없이 로컬 데모 가능한 흐름
 
-v0.1에서 의도적으로 제외한 기능:
+제외한 범위:
 
-- 실제 OpenAI 호환 API 호출 또는 API 키 관리
-- STT / 오디오 업로드
-- 인증 / JWT / 사용자 계정 / 멀티테넌트 소유권
-- 비동기 AI 작업 처리, 재시도, 공급자 장애 대응
-- 운영용 스키마 마이그레이션 도구
-- 결정사항 또는 액션아이템 단독 CRUD
-- 프론트엔드 구현과 배포
+- 실제 OpenAI API 호출/API 키 관리
+- STT/오디오 업로드/파일 업로드
+- 로그인, JWT, 사용자 계정, 권한 관리
+- 액션 아이템 단독 CRUD
+- 운영 배포, 운영용 마이그레이션, 멀티테넌트
 
-`POST /api/meetings`에서 생성과 분석을 한 번에 처리하는 방식은 v0.1 데모를 위한 선택입니다. 실제 AI 호출 지연, 재시도, 비동기 상태 관리가 중요해지는 단계에서는 분석 요청을 별도 명령 엔드포인트나 작업 큐로 분리하는 것이 좋습니다.
+## Local-only Runtime Boundary
 
-보안 메모: 이 프로젝트는 특정 회사와의 직무 적합성을 보여주기 위해 자발적으로 만든 포트폴리오 데모이며, 회사에서 부여한 과제나 운영 배포용 서비스가 아닙니다. 로컬 전용 DB 노출, 요청 크기 제한, 구조화된 API 오류 응답은 반영했지만, 인증, tenant 소유권, 비동기 AI 처리, 마이그레이션 도구는 운영 전환 시 추가할 항목으로 남겼습니다.
+이 저장소는 포트폴리오 로컬 데모용입니다. 기본 Spring profile은 `local`로 고정되어 있고, 백엔드는 로컬 PostgreSQL + `ddl-auto: update` 조합으로만 검증합니다. 운영 배포용 profile, DB 마이그레이션, 계정/권한, HTTPS, secret rotation은 일부러 포함하지 않았습니다.
 
-## 로컬 실행
+외부 네트워크나 실제 사용자 데이터에 노출하지 마세요. 운영화가 필요하면 먼저 인증/권한, Flyway 또는 Liquibase 마이그레이션, 운영 DB 계정, CORS origin, 배포 secret 관리를 별도 작업으로 추가해야 합니다.
 
-Git Bash 또는 macOS/Linux 셸:
+## API Contract
+
+프론트엔드는 아래 백엔드 API만 호출합니다.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/meetings` | 회의 생성, AI 분석, 저장 |
+| GET | `/api/meetings` | 회의 목록 조회 |
+| GET | `/api/meetings/{id}` | 회의 상세 재조회 |
+
+주요 필드:
+
+```text
+id, title, meetingDate, participants, transcript, summary,
+decisions, actionItems, followUpEmailDraft, createdAt, updatedAt
+```
+
+## Environment Variables
+
+프론트엔드:
 
 ```bash
-docker compose up -d
-SPRING_PROFILES_ACTIVE=local ./gradlew bootRun
+VITE_API_BASE_URL=http://localhost:8080
 ```
 
-PowerShell:
-
-```powershell
-docker compose up -d
-$env:SPRING_PROFILES_ACTIVE="local"; ./gradlew.bat bootRun
-```
-
-시스템에 설치된 Gradle을 사용할 때:
-
-```bash
-SPRING_PROFILES_ACTIVE=local gradle bootRun
-```
-
-로컬 데모 DB 설정(`SPRING_PROFILES_ACTIVE=local`):
+백엔드 로컬 DB:
 
 ```text
 jdbc:postgresql://localhost:5432/meetingflow
@@ -67,118 +80,78 @@ user: meetingflow
 password: meetingflow-local-only
 ```
 
-Docker Compose는 PostgreSQL을 `127.0.0.1`에만 바인딩합니다. 로컬 데모 비밀번호는 `POSTGRES_PASSWORD`로 덮어쓰거나 `.env.example`을 `.env`로 복사해 바꿀 수 있습니다. local 프로필이 아닌 실행에서는 `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`를 직접 제공해야 합니다. 기본 JPA 모드는 `validate`이고, local 프로필에서만 빠른 데모 실행을 위해 `update`를 사용합니다.
+`backend/.env.example`을 참고해 Docker Compose용 값을 바꿀 수 있습니다.
 
-## API
+## Run Locally
 
-| 메서드 | 경로 | 목적 |
-| --- | --- | --- |
-| POST | `/api/meetings` | 회의 생성, Mock AI 분석, 결과 저장 |
-| GET | `/api/meetings` | 저장된 회의 목록 조회 |
-| GET | `/api/meetings/{id}` | 저장된 회의 상세 조회 |
+### 1. Backend
+
+```bash
+cd backend
+docker compose up -d
+./gradlew bootRun
+```
+
+PowerShell:
+
+```powershell
+cd backend
+docker compose up -d
+./gradlew.bat bootRun
+```
+
+### 2. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+브라우저에서 `http://localhost:5173`을 엽니다.
 
 ## Demo Scenario
 
-이 백엔드는 VibeX로 생성할 프론트엔드와 연결하기 위한 AI 회의록 API입니다.
+1. Create Meeting 화면에서 회의 제목, 날짜, 참석자, 원문 입력
+2. `POST /api/meetings` 호출
+3. 응답 `id`로 Meeting Detail 이동
+4. `GET /api/meetings/{id}`로 DB 저장 결과 재조회
+5. summary, decisions, actionItems, followUpEmailDraft 표시
+6. Meetings 목록에서 같은 상세 화면으로 다시 진입
+7. Action Items 화면에서 회의 상세 응답 기반 액션 아이템 집계 확인
 
-현재 프론트엔드는 VibeX 승인 대기 상태이지만, 백엔드는 VibeX 프론트가 호출할 수 있는 REST API 계약을 기준으로 먼저 구현했습니다.
+## Verification
 
-### 1. 회의록 생성
-
-`POST /api/meetings`
-
-회의 제목, 날짜, 참석자, 회의 원문을 입력하면 백엔드가 `MockAiClient`를 통해 회의 요약, 결정사항, 액션 아이템, 후속 이메일 초안을 생성하고 DB에 저장합니다.
-
-### 2. 회의록 목록 조회
-
-`GET /api/meetings`
-
-생성된 회의록 목록을 조회합니다.
-
-### 3. 회의록 상세 재조회
-
-`GET /api/meetings/{id}`
-
-저장된 회의록의 요약, 결정사항, 액션 아이템을 다시 조회합니다.
-
-## VibeX Integration Plan
-
-VibeX 승인 이후에는 다음 화면을 생성해 백엔드와 연결할 계획입니다.
-
-- 회의록 입력 화면
-- 회의록 결과 상세 화면
-- 회의록 목록 대시보드
-- 액션 아이템 확인 화면
-
-프론트엔드는 아래 API만 호출하면 동작하도록 설계했습니다.
-
-| 화면 | 호출 API |
-| --- | --- |
-| 회의록 생성 화면 | `POST /api/meetings` |
-| 회의록 목록 화면 | `GET /api/meetings` |
-| 회의록 상세 화면 | `GET /api/meetings/{id}` |
-
-## Curl 데모 스크립트
-
-회의 생성:
+백엔드:
 
 ```bash
-curl -i -X POST http://localhost:8080/api/meetings \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "VibeX 기반 AI 회의록 정리 서비스 MVP 개발 회의 (보완판)",
-    "meetingDate": "2026-06-26",
-    "participants": ["김민수", "이서연", "박지훈", "최유진"],
-    "transcript": "VibeX 승인 지연으로 프론트는 대기 중이고 백엔드와 README를 먼저 정리한다. 회의 중 OpenAI API 사용 의견이 다시 나왔지만 데모 안정성 때문에 MockAiClient 사용으로 재확정했다. STT와 인증은 제외하고 ActionItem 상태 변경 API는 일정 문제로 보류한다. PostgreSQL과 Docker Compose는 유지하며 데모는 입력, 구조화, 저장, 재조회 흐름으로 확정한다."
-  }'
-```
-
-새로고침이나 재접속 후 저장된 회의 목록 조회:
-
-```bash
-curl http://localhost:8080/api/meetings
-```
-
-반환된 id로 상세 조회:
-
-```bash
-curl http://localhost:8080/api/meetings/1
-```
-
-동일한 흐름은 루트의 `api-test.http`에서도 바로 실행할 수 있습니다.
-긴 회의 원문 기반 검증 자료는 `src/test/resources/fixtures/`에 분리해 두었습니다.
-
-응답 예시:
-
-```json
-{
-  "id": 1,
-  "title": "VibeX 기반 AI 회의록 정리 서비스 MVP 개발 회의 (보완판)",
-  "meetingDate": "2026-06-26",
-  "participants": ["김민수", "이서연", "박지훈", "최유진"],
-  "transcript": "...",
-  "summary": "VibeX 승인 지연으로 프론트엔드는 대기 상태이며 백엔드와 README 정리를 우선 진행한다...",
-  "decisions": [
-    { "id": 1, "content": "AI 연동은 최종적으로 MockAiClient를 MVP에 사용하고 실제 연동은 후속 확장으로 미룬다." },
-    { "id": 2, "content": "STT 기능은 MVP에서 제외하고 텍스트 입력만 지원한다." }
-  ],
-  "actionItems": [
-    {
-      "id": 1,
-      "task": "VibeX Integration Plan 섹션을 README에 정리",
-      "owner": "박지훈",
-      "dueDate": "2026-07-03",
-      "priority": "HIGH",
-      "status": "TODO"
-    }
-  ],
-  "followUpEmailDraft": "안녕하세요. 오늘 회의에서 논의된 내용을 공유드립니다..."
-}
-```
-
-## 검증
-
-```bash
+cd backend
 ./gradlew test
 ./gradlew bootJar
 ```
+
+프론트엔드:
+
+```bash
+cd frontend
+npm install
+npm run lint
+npm run build
+```
+
+## Current Limitations and Next Steps
+
+- AI 결과는 `MockAiClient` 기반입니다. 실제 OpenAI 호환 API 연동은 후속 확장 범위입니다.
+- Action Items는 별도 API 없이 `GET /api/meetings` 후 상세를 재조회해 클라이언트에서 집계합니다.
+- 인증은 MVP 제외 범위라 라우팅에서 노출하지 않습니다.
+- 데모 캡처는 `docs/screenshots/`에 추가하면 됩니다.
+
+## GitHub Upload Checklist
+
+- [ ] `backend/./gradlew test` 통과
+- [ ] `backend/./gradlew bootJar` 통과
+- [ ] `frontend/npm run lint` 통과
+- [ ] `frontend/npm run build` 통과
+- [ ] `frontend/.env` 같은 로컬 환경 파일 제외 확인
+- [ ] README 실행 방법이 실제 폴더 구조와 일치하는지 확인
+- [ ] 데모 캡처가 필요하면 `docs/screenshots/`에 추가

@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: meeting-flow-ai
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+server:
+  port: ${SERVER_PORT:8080}
